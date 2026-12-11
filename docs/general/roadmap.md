@@ -16,14 +16,14 @@ The roadmap is based on the [**Vision and strategy** of MeteoSwiss' Open Data pr
 
 :::
 
-![MCH Open Data roadmap](./static/docs_img/2026-12-11_OGD24_Roadmap_2026-2027.png)
+![MCH Open Data roadmap](./static/docs_img/2026-12-11_OGD24_Roadmap_2026-2027.jpg)
 
 ## October 2026 until March 2027
 
 ### Bulk download
 
 <details>
-  <summary>:heavy_check_mark: The provision of real-time 'Ground-based measurements' and 'Radar data' is improved by end of October 2026</summary>
+  <summary>:heavy_check_mark: The provision of real-time 'Ground-based measurements' and 'Radar data' is improved by end of October 2026.</summary>
   
   The aim is to make the respective Open Data available, where possible, within the measurement interval.
 
@@ -31,14 +31,14 @@ The roadmap is based on the [**Vision and strategy** of MeteoSwiss' Open Data pr
 </details>
 
 <details>
-  <summary>'Radio soundings' and 'Ozone measurements' are being prepared to be available by end of January 2027</summary>
+  <summary>'Radio soundings' and 'Ozone measurements' are being prepared to be available by end of January 2027.</summary>
   
   More about the [Radio soundings (B1)](https://opendatadocs.meteoswiss.ch/b-data-atmosphere) open data product.
   More info about the 'Ozone measurements' open data products will be coming soon.
 </details>
 
 <details>
-  <summary>'Reflectivity-based' and 'Convection radar products' are being prepared to be available by end of February 2027</summary>
+  <summary>'Reflectivity-based' and 'Convection radar products' are being prepared to be available by end of February 2027.</summary>
   
   More info about these open data products will be coming soon.
 </details>
@@ -60,13 +60,13 @@ The roadmap is based on the [**Vision and strategy** of MeteoSwiss' Open Data pr
 ### Self-service support
 
 <details>
-  <summary>A status monitoring service, including a visual dashboard, will be available from the start of January 2027</summary>
+  <summary>A status monitoring service, including a visual dashboard, will be available from the start of January 2027.</summary>
 
   This service/dashboard provides data/information, how up to date the MeteoSwiss open data are on the STAC API of the Federal Spatial Data Infrastructure.
 </details>
 
 <details>
-  <summary>The Open Data documentation is continuosly updated and improved</summary>
+  <summary>The Open Data documentation is continuosly updated and improved.</summary>
 </details>
 
 ## Items removed from the roadmap's timeframe
