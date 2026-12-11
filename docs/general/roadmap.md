@@ -16,7 +16,7 @@ The roadmap is based on the [**Vision and strategy** of MeteoSwiss' Open Data pr
 
 :::
 
-![MCH Open Data roadmap](./static/docs_img/2026-11-06_OGD24_Roadmap_2026-2027.png)
+![MCH Open Data roadmap](./static/docs_img/2026-12-11_OGD24_Roadmap_2026-2027.png)
 
 ## October 2026 until March 2027
 
@@ -62,7 +62,7 @@ The roadmap is based on the [**Vision and strategy** of MeteoSwiss' Open Data pr
 <details>
   <summary>A status monitoring service, including a visual dashboard, will be available from the start of January 2027</summary>
 
-  The service / dashboard provide data / information, how up to date the MeteoSwiss open data are on the STAC API of the Federal Spatial Data Infrastructure.
+  This service/dashboard provides data/information, how up to date the MeteoSwiss open data are on the STAC API of the Federal Spatial Data Infrastructure.
 </details>
 
 <details>
