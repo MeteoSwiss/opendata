@@ -28,13 +28,12 @@ To get started quickly, explore the [Jupyter notebook](https://github.com/MeteoS
 
 **Heading:**
 
-
-For example:
+For example TODO verify:
 ```python
 from meteodatalab import ogd_api
 
 req = ogd_api.Request(
-    collection="ogd-forecasting-icon-ch2",
+    collection="ogd-forecasting-varda-single",
     variable="TOT_PREC",
     ref_time="latest", # Select the most recent available run
     perturbed=False,
@@ -63,7 +62,7 @@ If your request returns an empty response or you encounter a `403` error, it lik
 
 Model data is generally made available on the STAC API shortly after the initial model run. Please note the following standard availability times:
 
-- **Varda-single**: Data is typically accessible approximately **XXX** minutes after initialization.
+- **Varda-single**: Data is typically accessible approximately **TODO** minutes after initialization.
 
 :::note
 
@@ -99,43 +98,8 @@ Moreover, each collection includes a downloadable CSV file with a continuously u
 - aggregation type
 - start time. 
 
-To access this file, open the collection page and download in the Asset section the file labeled “**Overview of Parameters**”. Available collections are:
-- [ICON-CH1-EPS](https://data.geo.admin.ch/browser/#/collections/ch.meteoschweiz.ogd-forecasting-icon-ch1?.language=en)
-- [ICON-CH2-EPS](https://data.geo.admin.ch/browser/#/collections/ch.meteoschweiz.ogd-forecasting-icon-ch2?.language=en)
-- [KENDA-CH1](https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-analysis-kenda-ch1?.language=en).
-
-#### Pollen data
-
-The ICON-CH2-EPS control forecast also includes pollen concentrations. The pollen data is available exclusively 
-on the **lowest full model level** (`model_level=80`) representing the mean value 
-over approximately the first **20 m above ground**. As pollen emission is a seasonal process, 
-each pollen type is only generated and present in the dataset during its 
-respective active flowering period, summarized in the table below.
-
-
-| Pollen type | Variable | Season window* | Day of year |
-| ----------- | -------- | -------------- | ----------- |
-| alder | `ALNUsnc` | Jan 8 – Mar 31 | 8 – 90 |
-| ragweed | `AMBRsnc` | Jul 9 – Sep 30 | 190 – 273 |
-| birch | `BETUsnc` | Mar 18 – May 25 | 77 – 145 |
-| hazel | `CORYsnc` | Jan 8 – Mar 17 | 8 – 76 |
-| grasses | `POACsnc` | Apr 1 – Aug 31 | 91 – 243 |
-
-\* For non-leap years; otherwise the day of year is used as the reference.
-
-:::note
-
-If a specific pollen variable cannot be found, it is likely that the corresponding 
-pollen type is **not currently in season**. To verify which pollen parameters are 
-currently available, please consult the [parameter overview](#parameter-overview) file mentioned above.
-
-:::
-
-The same pollen variables are also available in the [KENDA-CH1 analysis dataset](https://opendatadocs.meteoswiss.ch/e-forecast-data/e5-numerical-weather-analysis-data). 
-The KENDA-CH1 runs, initialized hourly, represent the best estimate of the pollen state at a past point in time.
-
-For a practical example, see the [Jupyter notebook](https://github.com/MeteoSwiss/opendata-nwp-demos/blob/main/10_icon_ch2_pollen_forecast.ipynb), 
-which demonstrates how to retrieve, convert and visualize pollen data.
+To access this file, open the collection page and download in the Asset section the file labeled “**Overview of Parameters**”. The collection can be found at:
+- [Varda-single](https://data.geo.admin.ch/browser/#/collections/ch.meteoschweiz.ogd-forecasting-varda-single?.language=en)
 
 ## Download options {#download-options}
 
@@ -145,8 +109,8 @@ import TabItem from '@theme/TabItem';
 <Tabs queryString="download-options" groupId="download-options">
     <TabItem value="pythonapi" label="Using the Python API">
 
-    We recommend using MeteoSwiss's [meteodata-lab](https://meteoswiss.github.io/meteodata-lab/) library - a convenient tool to simplify accessing and working with numerical weather model data.
-    The library supports downloading ICON-CH1/2-EPS GRIB2 data and loading it into [xarray DataArray](https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html).
+    We recommend using MeteoSwiss's [meteodata-lab](https://meteoswiss.github.io/meteodata-lab/) library - a convenient tool to simplify accessing and working with weather forecast model data.
+    The library supports downloading Varda-single's GRIB2 data and loading it into [xarray DataArray](https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html).
     It is particularly ideal for users who want a clean and easy way to integrate forecast data into Python workflows.
 
     </TabItem>
@@ -268,75 +232,77 @@ import TabItem from '@theme/TabItem';
 </Tabs>
 
 ## Data Structure {#data-structure}
+<!-- 
+TODO: Because we use the same templates, should we point to the ICON documentation for this rather than duplicating it? 
+-->
 
 ### GRIB format {#grib-format}
 
 The data is provided in GRIB2 format, which is a binary format used internationally and defined by WMO.
 More information about the data format can be found in the [Manual on Codes](https://library.wmo.int/records/item/35769-manual-on-codes-volume-i-3-international-codes) published by WMO.
 
+
+<!-- 
+TODO: This warning does not apply to Varda-single, right?
 > ⚠️ **WARNING**: Data located at the boundary of the spatial domain may be random.
+-->
 
 ### GRIB file structure {#grib-file-structure}
+<!-- 
+TODO: Also duplicated from ICON
+-->
 
- Each GRIB2 file contains data for a single model collection, one reference time, one forecast lead time, and one variable — either as the deterministic control run or the full ensemble. The following diagram shows a general overview.
+ Each GRIB2 file contains data for the Varda-single control run at one reference time, one forecast lead time, and for one variable.
 
 ![StructureDiagram](./static/docs_img/ogd_data_structure.drawio.png) <br></br>
 
 ### Forecast data volume {#forecast-data-volume}
 
-The following tables summarize the expected volume of the different forecast files for **ICON-CH1-EPS** and **ICON-CH2-EPS**.
+The following tables summarize the expected volume of the different forecast files for **Varda-single**.
 
 
-**ICON-CH1-EPS Data Volume**
+**Varda-single Data Volume**
 | | Single-Level Files| Multi-Level Files|
 |-----------|------------------|-----------------|
-| Deterministic| 199.0 Bytes - 2.2 MiB| 19.7 - 177.4 MiB|
-| Perturbed | 1.9 KiB - 22.4 MiB | 197.1 MiB - 1.7 GiB |
+| Varda-single control | 200 KiB - 3.0 MiB | 28 - 30 MiB |
 
-**ICON-CH2-EPS Data Volume**
-| | Single-Level Files| Multi-Level Files|
-|-----------|------------------|-----------------|
-| Deterministic|  175.0 Bytes - 564.7 KiB| 4.9 MiB - 43.9 MiB|
-| Perturbed | 3.4 KiB - 11 MiB | 97.5 MiB - 877.5 MiB |
+
 
 ### Model grid and static data {#model-grid-and-static-data}
 The model data is structured on both a horizontal and vertical grid. Static parameters describing the grid and surface properties are provided in separate GRIB2 files.
 
 #### Static grid and surface files {#static-grid-and-surface-files}
 
-The static parameters remain fixed within a single model run. Each ICON collection provides two static files:
+The static data used to generate Varda-single outputs is the a subset of that of ICON-EPS-CH1. Varda-single uses the following static variables:
 
-- Vertical constants:
-    - **HHL** Geometric height of the layer limits above sea level, see the [vertical grid documentation](#vertical-grid)
 
 - Horizontal constants:
     - **CLAT** Latitude of the center point coordinate of each triangle on the horizontal grid
     - **CLON** Longitude of the center point coordinate of each triangle on the horizontal grid
-    - **DEPTH_LK** Lake depth
-    - **FOR_D** Deciduous forest fraction
-    - **FR_ICE** Sea ice fraction
-    - **FR_LAKE** Lake fraction
     - **FR_LAND** Land cover indicator (1 for land, 0 for sea)
-    - **HSURF** Geometric height of the earth's surface above sea level
-    - **LAI** Leaf area index
-    - **PLCOV** Plant cover fraction
-    - **ROOTDP** Root depth
-    - **SKC** Skin conductivity
-    - **SOILTYP** Type of soil, based on the [soilType.table](https://github.com/COSMO-ORG/eccodes-cosmo-resources/blob/master/definitions/soilType.table)
-    - **SSO_GAMMA** Sub-grid scale orography anisotropy
     - **SSO_SIGMA** Sub-grid scale orography slope
     - **SSO_STDH** Sub-grid scale orography standard deviation
-    - **SSO_THETA** Sub-grid scale orography direction
+<!-- 
+TODO: Determine whether we should issue static data we used, or simply
+point users to ICON's static files, and reference accordingly.
+-->
+
 
 :::info
 
 A universally unique identifier (UUID) is assigned to both horizontal and vertical constants, distinguished as `uuidOfHGrid` and `uuidOfVGrid`, to verify that the static data is consistent with the forecast data.
 
 :::
+<!-- 
+TODO: Determine whether to use same notebook as ICON for static.
+-->
 
-For a practical example of how to download static parameters in Python, refer to notebook [09_constant_parameters.ipynb](https://github.com/MeteoSwiss/opendata-nwp-demos/blob/main/09_constant_parameters.ipynb).
+For a practical example of how to download static parameters in Python, refer to notebook for ICON [09_constant_parameters.ipynb](https://github.com/MeteoSwiss/opendata-nwp-demos/blob/main/09_constant_parameters.ipynb).
 
 :::info
+<!-- 
+TODO: Double check this.
+-->
 
 When downloading variable parameters through the Python API, the corresponding horizontal coordinates (`CLON`, `CLAT`) are automatically included.
 
@@ -344,48 +310,18 @@ When downloading variable parameters through the Python API, the corresponding h
 
 :::warning
 
-Currently, the collection assets are not versioned, so it is not possible to fetch previous versions of the static parameters. If you are creating an archive, you will need to keep track of the corresponding static files.
+The collection assets are not versioned, so if the static parameters change, it is not possible to fetch previous versions of the static parameters.
 
 :::
 
-#### Vertical grid {#vertical-grid}
-
-The vertical grid above the surface is a height-based coordinate system that describes terrain-following model levels. The closer the levels are to
-the surface, the narrower the layers they define, as shown in the image below. The model levels gradually change into levels of constant height as the distance from the surface increases.
-Each grid box is delimited at the top and bottom by so-called **half levels** of the grid, while the **full levels** are aligned with the center of the grid box.
-
-The vertical grid uses a Lorenz-type staggering, meaning that some parameters are defined at full levels and others, e.g. the vertical velocity `W`, at half levels.
-There are 81 discrete half levels and 80 full levels in our data. The levels are numbered from top to bottom.
-
-![VerticalLayers](./../../static/docs_img/VerticalLayers.png) <br></br>
-*Illustration of ICON's vertical levels, Working with the ICON Model 2024, Figure 3.2*
-
-<br></br>
-
-In addition to the vertical grid above the surface (half and full levels), there is also a grid below the land surface to describe parameters such as the soil temperature for example.
-
-In the provided model data, some variables are also defined on a surface (e.g. total precipitation), or at a specific height above ground (e.g. temperature at 2m).
-To determine the vertical positioning of a parameter and the units corresponding to the vertical surface type, inspect the GRIB2 key `typeOfLevel`:
-
-* `generalVertical`: half levels (-)
-
-* `generalVerticalLayer`: full levels (-)
-
-* `depthBelowLandLayer`: depth below surface (m)
-
-* `surface`: ground or water surface (-)
-
-* `heightAboveGround`: specific height above ground (m)
-
-Parameters are classified as either **single-level** or **multi-level**:
-- **Single-level parameters** contain data at a specific vertical level.
-- **Multi-level parameters** span multiple vertical layers.
-
-For more detailed information on the vertical grid, read section 3.4 in [Working with the ICON Model](https://www.dwd.de/DE/leistungen/nwv_icon_tutorial/pdf_einzelbaende/icon_tutorial2024.pdf?__blob=publicationFile&v=3).
 
 #### Horizontal grid {#horizontal-grid}
+<!-- 
+TODO: Mostly duplicated from ICON. TBD if we should simply reference ICON docs.
+-->
 
-The horizontal grid of the ICON-CH1-EPS and ICON-CH2-EPS models is based on a native icosahedral grid used by the ICON model (illustration below).
+The horizontal grid of Varda-single is identical to that of ICON-CH1-EPS.
+It is based on a native icosahedral grid used by the ICON model (illustration below).
 
 ![IcosahedralGrid](./static/docs_img/IcosahedralGrid.png) <br></br>
 *Illustration of the ICON grid structure, Working with the ICON Model, Figure 2.1*
@@ -399,16 +335,27 @@ the horizontal grid, read section 2.1 in [Working with the ICON Model](https://w
 ## Working with the forecast data {#working-with-the-forecast-data}
 
 ### Exploring GRIB files in Python {#exploring-grib-files-in-python}
+<!-- 
+TODO: Duplicated from ICON. 
+-->
+
 Several Jupyter Notebooks explain how to download and work with forecast files in [xarray.DataArray](https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html) format.
 To explore them, check out the GitHub repository [opendata-nwp-demos](https://github.com/MeteoSwiss/opendata-nwp-demos).
 
 ### Reading GRIB files using ecCodes {#reading-grib-files-using-eccodes}
+<!-- 
+TODO: Duplicated from ICON. 
+-->
+
 
 To work with GRIB files, you need a tool to decode the GRIB records. Each GRIB record holds the data for one parameter
 at one time and at one level. More information about the data format can be found in the [Manual on Codes](https://library.wmo.int/records/item/35769-manual-on-codes-volume-i-3-international-codes) published by WMO.
 We recommend installing ecCodes from ECMWF to read the data. Follow the installation guide provided by ECMWF [here](https://confluence.ecmwf.int/display/ECC/ecCodes+installation).
 
 #### Setting the local definitions of the COSMO consortium {#setting-the-local-definitions-of-the-cosmo-consortium}
+<!-- 
+TODO: Duplicated from ICON. Perhaps just move this to the notebook?
+-->
 
 The GRIB format relies on tables and templates to encode the metadata. Those tables allow for example the mapping of a triplet of numbers encoding a parameter to a descriptive string (`shortName`). The international tables are provided in ecCodes. Additionally,
 local definitions can be defined by each center. ECMWF specific definitions are also shipped with ecCodes. Some of the provided ICON data also requires the local definitions of the COSMO consortium.
@@ -431,6 +378,9 @@ codes_info
 ```
 
 #### Decoding GRIB files with ecCodes {#decoding-grib-files-with-eccodes}
+<!-- 
+TODO: Duplicated from ICON. 
+-->
 
 This section provides a brief introduction to decoding GRIB files using command-line tools provided by **ecCodes**.
 There are also C, Fortran 90 and Python interfaces, please refer to the [ecCodes documentation](https://confluence.ecmwf.int/display/ECC).
@@ -465,4 +415,4 @@ grib_dump -w key1=value1,key2=value2 filename.grib
 
 ## Upcoming changes and changelog {#changes}
 
-[Here](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model-changelog) you will find information about upcoming changes and the changelog.
+[Here](https://opendatadocs.meteoswiss.ch/e-forecast-data/e6-machine-learning-forecasting-model-changelog) you will find information about upcoming changes and the changelog.
