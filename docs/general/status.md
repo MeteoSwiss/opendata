@@ -16,7 +16,7 @@ sidebar_position: 4
 | Radar data collection & integration | MeteoSwiss | MeteoSwiss [Open Data support](https://www.meteoswiss.admin.ch/about-us/contact/contact-form.html) |
 | Numerical weather forecasting model processing | [CSCS - Swiss National Supercomputing Centre](https://www.cscs.ch/services/contractual-partners) | MeteoSwiss [Open Data support](https://www.meteoswiss.admin.ch/about-us/contact/contact-form.html) |
 
-## Release notes (Changelog) {#release-notes-changelog}
+## Changes {#release-notes-changelog}
 
 Check the changelog at [opendatadocs.meteoswiss.ch/changelog](https://opendatadocs.meteoswiss.ch/changelog) or subscribe to the [RSS feed](https://opendatadocs.meteoswiss.ch/changelog/rss.xml) to stay up-to-date about upcoming and released **changes of our Open Data service**, such as:
 
